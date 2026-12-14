@@ -70,7 +70,7 @@
               <a href="#cls--Attestation">Attestation</a>,               <a href="#cls--Attester">Attester</a>,               <a href="#cls--Claim">Claim</a>,               <a href="#cls--Claimant">Claimant</a>,               <a href="#cls--IdentityClaim">Identity Claim</a>,               <a href="#cls--Object">Object</a>,               <a href="#cls--Predicate">Predicate</a>,               <a href="#cls--Report">Report</a>,               <a href="#cls--Subject">Subject</a>,               <a href="#cls--Substantiation">Substantiation</a>          </div>
           <div class="key">Properties</div>
           <div>
-              <a href="#prop--comprisesClaims">comprisesClaims</a>,               <a href="#prop--hasObject">hasObject</a>,               <a href="#prop--hasPredicate">hasPredicate</a>,               <a href="#prop--hasPropertyPredicate">hasPropertyPredicate</a>,               <a href="#prop--hasSubject">hasSubject</a>,               <a href="#prop--hasTextPredicate">hasTextPredicate</a>,               <a href="#prop--isMadeBy">isMadeBy</a>,               <a href="#prop--isSupportedBy">isSupportedBy</a>,               <a href="#prop--supports">supports</a>          </div>
+              <a href="#prop--comprises">comprises</a>,               <a href="#prop--comprisesClaims">comprisesClaims</a>,               <a href="#prop--hasObject">hasObject</a>,               <a href="#prop--hasPredicate">hasPredicate</a>,               <a href="#prop--hasPropertyPredicate">hasPropertyPredicate</a>,               <a href="#prop--hasSubject">hasSubject</a>,               <a href="#prop--hasTextPredicate">hasTextPredicate</a>,               <a href="#prop--isMadeBy">isMadeBy</a>,               <a href="#prop--isPartOf">isPartOf</a>,               <a href="#prop--isSupportedBy">isSupportedBy</a>,               <a href="#prop--supports">supports</a>          </div>
       </div>
     </section>
 
@@ -85,7 +85,7 @@
                 <div class="defblock">An indefeasible statement, usually formal, made by an entity according to which they have witnessed or been presented with sufficient evidence to consider a specific claim made by another entity as truthful or accurate.</div>
 
               <div class="section-title">Comments</div>
-                <div class="comment">A verifier's statement is an example of an attestation.</div>
+                <div class="comment">A verifier's statement is an example of an attestation. An Attestation may comprise other Attestations (see 'comprises').</div>
                 <div class="comment">The subject of an Attestation (rdf:subject) is the Claim being attested; its predicate (rdf:predicate) must be a property identified by an IRI. The former claimont properties 'hasSubject' and 'hasPredicate' are deprecated.</div>
 
             <div class="kv">
@@ -94,7 +94,10 @@
                     <a href="http://docs.oasis-open.org/legalruleml/ns/v1.0/Statement">lrml:Statement</a>,                     <a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement">rdf:Statement</a>                </div>
                 <div class="key">In Domain Of</div>
                 <div>
-                    <a href="#prop--hasPredicate">:hasPredicate</a>                </div>
+                    <a href="#prop--hasPredicate">:hasPredicate</a>,                     <a href="#prop--comprises">:comprises</a>                </div>
+                <div class="key">In Range Of</div>
+                <div>
+                    <a href="#prop--comprises">:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="cls--Attester">
@@ -116,7 +119,7 @@
                 <div class="defblock">A defeasible statement about a thing.</div>
 
               <div class="section-title">Comments</div>
-                <div class="comment">A Claim may comprise other Claims.</div>
+                <div class="comment">A Claim may comprise other Claims (see 'comprises').</div>
                 <div class="comment">The subject, predicate and object of a Claim are given with rdf:subject, rdf:predicate and rdf:object (RDF reification vocabulary). The value of rdf:predicate must be a property identified by an IRI (an rdf:Property, or an OWL object, datatype or annotation property); predicates expressed as text are not permitted. The value of rdf:object may be a resource or a literal. The former claimont properties 'hasSubject', 'hasPredicate', 'hasTextPredicate', 'hasPropertyPredicate' and 'hasObject' are deprecated.</div>
 
             <div class="kv">
@@ -128,10 +131,10 @@
                     <a href="#cls--IdentityClaim">:IdentityClaim</a>,                     <a href="#cls--Report">:Report</a>                </div>
                 <div class="key">In Domain Of</div>
                 <div>
-                    <a href="#prop--hasPredicate">:hasPredicate</a>,                     <a href="#prop--hasObject">:hasObject</a>,                     <a href="#prop--comprisesClaims">:comprisesClaims</a>,                     <a href="#prop--isSupportedBy">:isSupportedBy</a>                </div>
+                    <a href="#prop--hasPredicate">:hasPredicate</a>,                     <a href="#prop--hasObject">:hasObject</a>,                     <a href="#prop--comprisesClaims">:comprisesClaims</a>,                     <a href="#prop--isSupportedBy">:isSupportedBy</a>,                     <a href="#prop--comprises">:comprises</a>                </div>
                 <div class="key">In Range Of</div>
                 <div>
-                    <a href="#prop--comprisesClaims">:comprisesClaims</a>,                     <a href="#prop--supports">:supports</a>                </div>
+                    <a href="#prop--comprises">:comprises</a>,                     <a href="#prop--comprisesClaims">:comprisesClaims</a>,                     <a href="#prop--supports">:supports</a>                </div>
             </div>
           </div>
           <div class="item" id="cls--Claimant">
@@ -229,11 +232,35 @@
 
       <section>
         <h2>Properties</h2>
+          <div class="item" id="prop--comprises">
+            <h3>comprises</h3>
+            <div class="meta">IRI: <code>http://w3id.org/claimont#comprises</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">Relates a Claim or Attestation to the Claims or Attestations that it is composed of.</div>
+
+              <div class="section-title">Comments</div>
+                <div class="comment">A part-whole relation between statements: typically a Claim that comprises other Claims, or an Attestation that comprises other Attestations. The property is transitive. It supersedes the deprecated 'comprisesClaims', which is now a sub-property of 'comprises'.</div>
+
+            <div class="kv">
+                <div class="key">Domain</div>
+                <div>
+                    <a href="#cls--Claim">:Claim</a>,                     <a href="#cls--Attestation">:Attestation</a>                </div>
+                <div class="key">Range</div>
+                <div>
+                    <a href="#cls--Claim">:Claim</a>,                     <a href="#cls--Attestation">:Attestation</a>                </div>
+                <div class="key">Inverse Of</div>
+                <div>
+                    <a href="#prop--isPartOf">:isPartOf</a>                </div>
+            </div>
+          </div>
           <div class="item" id="prop--comprisesClaims">
-            <h3>comprisesClaims</h3>
+            <h3>comprisesClaims<span class="badge deprecated">deprecated</span></h3>
             <div class="meta">IRI: <code>http://w3id.org/claimont#comprisesClaims</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
@@ -242,6 +269,9 @@
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--Claim">:Claim</a>                </div>
+                <div class="key">SubProperty Of</div>
+                <div>
+                    <a href="#prop--comprises">:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="prop--hasObject">
@@ -335,6 +365,20 @@
                 <div class="comment">This property is used on the Claim and Attestation classes. For a Claim the value assigned to this property must be a Claimant; for an Attestation the value must be an Attester. This is enforced by owl:Restriction (see the definitions of the Claim and Attestation classes.)</div>
 
             <div class="kv">
+            </div>
+          </div>
+          <div class="item" id="prop--isPartOf">
+            <h3>isPartOf</h3>
+            <div class="meta">IRI: <code>http://w3id.org/claimont#isPartOf</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">Relates a Claim or Attestation to the Claim or Attestation that comprises it. The inverse of 'comprises'.</div>
+
+
+            <div class="kv">
+                <div class="key">Inverse Of</div>
+                <div>
+                    <a href="#prop--comprises">:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="prop--isSupportedBy">

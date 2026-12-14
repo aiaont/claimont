@@ -49,8 +49,12 @@
 
 :comprisesClaims a owl:ObjectProperty ;
     rdfs:label "comprisesClaims" ;
+    dcterms:isReplacedBy :comprises ;
+    rdfs:comment "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."@en ;
     rdfs:domain :Claim ;
-    rdfs:range :Claim .
+    rdfs:range :Claim ;
+    rdfs:subPropertyOf :comprises ;
+    owl:deprecated true .
 
 :hasObject a owl:ObjectProperty ;
     rdfs:label "hasObject" ;
@@ -83,23 +87,6 @@
     rdfs:range xsd:string ;
     owl:deprecated true .
 
-:Attestation a owl:Class ;
-    rdfs:label "Attestation" ;
-    rdfs:comment "A verifier's statement is an example of an attestation.",
-        "The subject of an Attestation (rdf:subject) is the Claim being attested; its predicate (rdf:predicate) must be a property identified by an IRI. The former claimont properties 'hasSubject' and 'hasPredicate' are deprecated."@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Attester ;
-            owl:onProperty :isMadeBy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom :Claim ;
-            owl:onProperty rdf:subject ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:Property ;
-            owl:onProperty rdf:predicate ],
-        lrml:Statement,
-        rdf:Statement ;
-    skos:definition "An indefeasible statement, usually formal, made by an entity according to which they have witnessed or been presented with sufficient evidence to consider a specific claim made by another entity as truthful or accurate." .
-
 :Attester a owl:Class ;
     rdfs:label "Attester" ;
     skos:definition "An entity (e.g., a person, an organisation or a system) that makes an attestation." .
@@ -116,6 +103,12 @@
             owl:unionOf ( :Claim :Attestation ) ] ;
     rdfs:subPropertyOf rdf:predicate ;
     owl:deprecated true .
+
+:isPartOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "isPartOf"@en ;
+    owl:inverseOf :comprises ;
+    skos:definition "Relates a Claim or Attestation to the Claim or Attestation that comprises it. The inverse of 'comprises'." .
 
 :isSupportedBy a owl:ObjectProperty ;
     rdfs:label "isSupportedBy" ;
@@ -135,19 +128,47 @@
     rdfs:label "isMadeBy" ;
     rdfs:comment "This property is used on the Claim and Attestation classes. For a Claim the value assigned to this property must be a Claimant; for an Attestation the value must be an Attester. This is enforced by owl:Restriction (see the definitions of the Claim and Attestation classes.)" .
 
-:Claim a owl:Class ;
-    rdfs:label "Claim" ;
-    rdfs:comment "A Claim may comprise other Claims.",
-        "The subject, predicate and object of a Claim are given with rdf:subject, rdf:predicate and rdf:object (RDF reification vocabulary). The value of rdf:predicate must be a property identified by an IRI (an rdf:Property, or an OWL object, datatype or annotation property); predicates expressed as text are not permitted. The value of rdf:object may be a resource or a literal. The former claimont properties 'hasSubject', 'hasPredicate', 'hasTextPredicate', 'hasPropertyPredicate' and 'hasObject' are deprecated."@en ;
+:Attestation a owl:Class ;
+    rdfs:label "Attestation" ;
+    rdfs:comment "A verifier's statement is an example of an attestation. An Attestation may comprise other Attestations (see 'comprises').",
+        "The subject of an Attestation (rdf:subject) is the Claim being attested; its predicate (rdf:predicate) must be a property identified by an IRI. The former claimont properties 'hasSubject' and 'hasPredicate' are deprecated."@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Claimant ;
+            owl:allValuesFrom :Attester ;
             owl:onProperty :isMadeBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom rdf:Property ;
             owl:onProperty rdf:predicate ],
         [ a owl:Restriction ;
+            owl:allValuesFrom :Claim ;
+            owl:onProperty rdf:subject ],
+        lrml:Statement,
+        rdf:Statement ;
+    skos:definition "An indefeasible statement, usually formal, made by an entity according to which they have witnessed or been presented with sufficient evidence to consider a specific claim made by another entity as truthful or accurate." .
+
+:comprises a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "comprises"@en ;
+    rdfs:comment "A part-whole relation between statements: typically a Claim that comprises other Claims, or an Attestation that comprises other Attestations. The property is transitive. It supersedes the deprecated 'comprisesClaims', which is now a sub-property of 'comprises'."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Claim :Attestation ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Claim :Attestation ) ] ;
+    owl:inverseOf :isPartOf ;
+    skos:definition "Relates a Claim or Attestation to the Claims or Attestations that it is composed of." .
+
+:Claim a owl:Class ;
+    rdfs:label "Claim" ;
+    rdfs:comment "A Claim may comprise other Claims (see 'comprises').",
+        "The subject, predicate and object of a Claim are given with rdf:subject, rdf:predicate and rdf:object (RDF reification vocabulary). The value of rdf:predicate must be a property identified by an IRI (an rdf:Property, or an OWL object, datatype or annotation property); predicates expressed as text are not permitted. The value of rdf:object may be a resource or a literal. The former claimont properties 'hasSubject', 'hasPredicate', 'hasTextPredicate', 'hasPropertyPredicate' and 'hasObject' are deprecated."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom rdf:Property ;
+            owl:onProperty rdf:predicate ],
+        [ a owl:Restriction ;
             owl:allValuesFrom owl:Thing ;
             owl:onProperty rdf:subject ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Claimant ;
+            owl:onProperty :isMadeBy ],
         lrml:Statement,
         rdf:Statement ;
     skos:definition "A defeasible statement about a thing." .

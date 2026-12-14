@@ -1,5 +1,53 @@
 [
   {
+    "@id": "http://w3id.org/claimont#Predicate",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Deprecated. Use owl:Thing instead."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Predicate"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "The characteristic, attribute, or relationship asserted about the subject of a claim or an attestation."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#IdentityClaim",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Identity Claim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A statement made by a claimant about their identity, usually with reference to some identification system."
+      }
+    ]
+  },
+  {
     "@id": "http://w3id.org/claimont#hasPredicate",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
@@ -17,7 +65,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "_:N0bf4b86b3b79463ab244aaf3a88a7d48"
+        "@id": "_:Nc13ea94567814ff6ab513a71825122be"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -39,7 +87,7 @@
     ]
   },
   {
-    "@id": "_:N0bf4b86b3b79463ab244aaf3a88a7d48",
+    "@id": "_:Nc13ea94567814ff6ab513a71825122be",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
@@ -57,65 +105,77 @@
     ]
   },
   {
-    "@id": "http://w3id.org/claimont",
+    "@id": "http://w3id.org/claimont#comprises",
     "@type": [
-      "http://www.w3.org/2002/07/owl#Ontology"
-    ],
-    "http://purl.org/dc/terms/description": [
-      {
-        "@language": "en",
-        "@value": "An ontology for describing claims and their substantiation."
-      }
-    ],
-    "http://purl.org/dc/terms/title": [
-      {
-        "@language": "en",
-        "@value": "Claim Ontology"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#versionInfo": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-        "@value": "3.0.0"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#hasPropertyPredicate",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/isReplacedBy": [
-      {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
-      }
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#TransitiveProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Deprecated: use rdf:predicate instead. Retained as a sub-property of 'hasPredicate' (and hence of rdf:predicate) for backward compatibility."
+        "@value": "A part-whole relation between statements: typically a Claim that comprises other Claims, or an Attestation that comprises other Attestations. The property is transitive. It supersedes the deprecated 'comprisesClaims', which is now a sub-property of 'comprises'."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "_:Nb32b8625b2474097a6a46fe1beeaaf90"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "hasPropertyPredicate"
+        "@value": "comprises"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+        "@id": "_:N8e4e9b65c164431fa5a2f9d9c787349c"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+    "http://www.w3.org/2002/07/owl#inverseOf": [
       {
-        "@id": "http://w3id.org/claimont#hasPredicate"
+        "@id": "http://w3id.org/claimont#isPartOf"
       }
     ],
-    "http://www.w3.org/2002/07/owl#deprecated": [
+    "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
-        "@value": true
+        "@value": "Relates a Claim or Attestation to the Claims or Attestations that it is composed of."
+      }
+    ]
+  },
+  {
+    "@id": "_:Nb32b8625b2474097a6a46fe1beeaaf90",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2002/07/owl#unionOf": [
+      {
+        "@list": [
+          {
+            "@id": "http://w3id.org/claimont#Claim"
+          },
+          {
+            "@id": "http://w3id.org/claimont#Attestation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "_:N8e4e9b65c164431fa5a2f9d9c787349c",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2002/07/owl#unionOf": [
+      {
+        "@list": [
+          {
+            "@id": "http://w3id.org/claimont#Claim"
+          },
+          {
+            "@id": "http://w3id.org/claimont#Attestation"
+          }
+        ]
       }
     ]
   },
@@ -126,7 +186,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "A verifier's statement is an example of an attestation."
+        "@value": "A verifier's statement is an example of an attestation. An Attestation may comprise other Attestations (see 'comprises')."
       },
       {
         "@language": "en",
@@ -146,13 +206,13 @@
         "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
       },
       {
-        "@id": "_:N89524fe13c7b43f9a76253b49d8f0aa0"
+        "@id": "_:Ne7b667ab28c74b9bb842dd61de42e217"
       },
       {
-        "@id": "_:Na7313869124442849105fbfcf0c6fe19"
+        "@id": "_:N4febefb39cdd4e468800dedf820f75f8"
       },
       {
-        "@id": "_:N7f1debe6f1b24a038dbcd6bd6f348580"
+        "@id": "_:N3f0b01eab61447b2b9f46ea54d29d381"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -162,7 +222,7 @@
     ]
   },
   {
-    "@id": "_:N89524fe13c7b43f9a76253b49d8f0aa0",
+    "@id": "_:Ne7b667ab28c74b9bb842dd61de42e217",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
@@ -178,7 +238,7 @@
     ]
   },
   {
-    "@id": "_:Na7313869124442849105fbfcf0c6fe19",
+    "@id": "_:N4febefb39cdd4e468800dedf820f75f8",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
@@ -194,7 +254,7 @@
     ]
   },
   {
-    "@id": "_:N7f1debe6f1b24a038dbcd6bd6f348580",
+    "@id": "_:N3f0b01eab61447b2b9f46ea54d29d381",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
@@ -243,80 +303,6 @@
     ]
   },
   {
-    "@id": "http://w3id.org/claimont#Claimant",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Claimant"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "An entity (e.g., a person, an organisation or a system) that makes a claim."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#isSupportedBy",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/claimont#Claim"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "isSupportedBy"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://www.w3.org/2000/01/rdf-schema#Resource"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#inverseOf": [
-      {
-        "@id": "http://w3id.org/claimont#supports"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "Indicates that the claim in question is backed or reinforced by the resource in question."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#Substantiation",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "Deprecated."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Substantiation"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#deprecated": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
-        "@value": true
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A thing presented in support of the truthfulness of a claim."
-      }
-    ]
-  },
-  {
     "@id": "http://w3id.org/claimont#hasTextPredicate",
     "@type": [
       "http://www.w3.org/2002/07/owl#DatatypeProperty"
@@ -351,6 +337,49 @@
     ]
   },
   {
+    "@id": "http://w3id.org/claimont#comprisesClaims",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/isReplacedBy": [
+      {
+        "@id": "http://w3id.org/claimont#comprises"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "comprisesClaims"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://w3id.org/claimont#comprises"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
     "@id": "http://w3id.org/claimont#isMadeBy",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
@@ -367,34 +396,18 @@
     ]
   },
   {
-    "@id": "http://w3id.org/claimont#Attester",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Attester"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "An entity (e.g., a person, an organisation or a system) that makes an attestation."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#Predicate",
+    "@id": "http://w3id.org/claimont#Substantiation",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "Deprecated. Use owl:Thing instead."
+        "@value": "Deprecated."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@value": "Predicate"
+        "@value": "Substantiation"
       }
     ],
     "http://www.w3.org/2002/07/owl#deprecated": [
@@ -405,187 +418,7 @@
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "The characteristic, attribute, or relationship asserted about the subject of a claim or an attestation."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#Object",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "Deprecated. Use owl:Thing instead."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Object"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#deprecated": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
-        "@value": true
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "The target or value associated with the predicate of a claim or an attestation."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#IdentityClaim",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Identity Claim"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://w3id.org/claimont#Claim"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A statement made by a claimant about their identity, usually with reference to some identification system."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#Claim",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "A Claim may comprise other Claims."
-      },
-      {
-        "@language": "en",
-        "@value": "The subject, predicate and object of a Claim are given with rdf:subject, rdf:predicate and rdf:object (RDF reification vocabulary). The value of rdf:predicate must be a property identified by an IRI (an rdf:Property, or an OWL object, datatype or annotation property); predicates expressed as text are not permitted. The value of rdf:object may be a resource or a literal. The former claimont properties 'hasSubject', 'hasPredicate', 'hasTextPredicate', 'hasPropertyPredicate' and 'hasObject' are deprecated."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Claim"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://docs.oasis-open.org/legalruleml/ns/v1.0/Statement"
-      },
-      {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
-      },
-      {
-        "@id": "_:N9f2b899677be42179775c73812d2984a"
-      },
-      {
-        "@id": "_:N84b7598f21644250b6010e9b7fd4804c"
-      },
-      {
-        "@id": "_:N2520e99aa9b643ba8dd14dd93d10cf3b"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A defeasible statement about a thing."
-      }
-    ]
-  },
-  {
-    "@id": "_:N9f2b899677be42179775c73812d2984a",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://www.w3.org/2002/07/owl#Thing"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
-      }
-    ]
-  },
-  {
-    "@id": "_:N84b7598f21644250b6010e9b7fd4804c",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
-      }
-    ]
-  },
-  {
-    "@id": "_:N2520e99aa9b643ba8dd14dd93d10cf3b",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/claimont#Claimant"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/claimont#isMadeBy"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#Report",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Report"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://w3id.org/claimont#Claim"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A claim made according to some specification."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/claimont#comprisesClaims",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/claimont#Claim"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "comprisesClaims"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/claimont#Claim"
+        "@value": "A thing presented in support of the truthfulness of a claim."
       }
     ]
   },
@@ -617,6 +450,56 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@value": "Indicates that the resource in question serves as evidence or backing for the claim in question."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#Object",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Deprecated. Use owl:Thing instead."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Object"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "The target or value associated with the predicate of a claim or an attestation."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#isPartOf",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#TransitiveProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "isPartOf"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#inverseOf": [
+      {
+        "@id": "http://w3id.org/claimont#comprises"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "Relates a Claim or Attestation to the Claim or Attestation that comprises it. The inverse of 'comprises'."
       }
     ]
   },
@@ -692,6 +575,243 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@value": "The thing about which a statement (i.e., a claim or an attestation) is made."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#Claim",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A Claim may comprise other Claims (see 'comprises')."
+      },
+      {
+        "@language": "en",
+        "@value": "The subject, predicate and object of a Claim are given with rdf:subject, rdf:predicate and rdf:object (RDF reification vocabulary). The value of rdf:predicate must be a property identified by an IRI (an rdf:Property, or an OWL object, datatype or annotation property); predicates expressed as text are not permitted. The value of rdf:object may be a resource or a literal. The former claimont properties 'hasSubject', 'hasPredicate', 'hasTextPredicate', 'hasPropertyPredicate' and 'hasObject' are deprecated."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Claim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://docs.oasis-open.org/legalruleml/ns/v1.0/Statement"
+      },
+      {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+      },
+      {
+        "@id": "_:N6455b238be8d49b1a0b6fa2b08fc5aad"
+      },
+      {
+        "@id": "_:N355c06567343458b9455c9965e2636f4"
+      },
+      {
+        "@id": "_:Nf99b1c018200403584466cd43980ef63"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A defeasible statement about a thing."
+      }
+    ]
+  },
+  {
+    "@id": "_:N6455b238be8d49b1a0b6fa2b08fc5aad",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://www.w3.org/2002/07/owl#Thing"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      }
+    ]
+  },
+  {
+    "@id": "_:N355c06567343458b9455c9965e2636f4",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
+      }
+    ]
+  },
+  {
+    "@id": "_:Nf99b1c018200403584466cd43980ef63",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/claimont#Claimant"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/claimont#isMadeBy"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#hasPropertyPredicate",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/isReplacedBy": [
+      {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Deprecated: use rdf:predicate instead. Retained as a sub-property of 'hasPredicate' (and hence of rdf:predicate) for backward compatibility."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasPropertyPredicate"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://w3id.org/claimont#hasPredicate"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#Attester",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Attester"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "An entity (e.g., a person, an organisation or a system) that makes an attestation."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#Report",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Report"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A claim made according to some specification."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#isSupportedBy",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "isSupportedBy"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.w3.org/2000/01/rdf-schema#Resource"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#inverseOf": [
+      {
+        "@id": "http://w3id.org/claimont#supports"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "Indicates that the claim in question is backed or reinforced by the resource in question."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Ontology"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "An ontology for describing claims and their substantiation."
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Claim Ontology"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#string",
+        "@value": "3.0.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/claimont#Claimant",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Claimant"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "An entity (e.g., a person, an organisation or a system) that makes a claim."
       }
     ]
   }

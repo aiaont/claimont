@@ -74,7 +74,8 @@ The former `hasSubject`, `hasPredicate`, `hasPropertyPredicate` and `hasObject` 
 
 - `isSupportedBy`: Links a Claim to the Substantiation that backs it
 - `supports`: Links a Substantiation to the Claim that it backs (inverse of `isSupportedBy`)
-- `comprisesClaims`: Allows Claims to be composed of other Claims
+- `comprises`: Allows Claims and Attestations to be composed of other Claims and Attestations (inverse: `isPartOf`)
+- `comprisesClaims` (deprecated): Use `comprises` instead; retained as a sub-property of it
 
 ## Logical Constraints
 

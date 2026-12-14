@@ -19,7 +19,7 @@
 	<owl:Class rdf:about="http://w3id.org/claimont#Claim">
 		<rdfs:label>Claim</rdfs:label>
 		<skos:definition>A defeasible statement about a thing.</skos:definition>
-		<rdfs:comment>A Claim may comprise other Claims.</rdfs:comment>	
+		<rdfs:comment>A Claim may comprise other Claims (see 'comprises').</rdfs:comment>	
 		<rdfs:comment xml:lang="en">The subject, predicate and object of a Claim are given with rdf:subject, rdf:predicate and rdf:object (RDF reification vocabulary). The value of rdf:predicate must be a property identified by an IRI (an rdf:Property, or an OWL object, datatype or annotation property); predicates expressed as text are not permitted. The value of rdf:object may be a resource or a literal. The former claimont properties 'hasSubject', 'hasPredicate', 'hasTextPredicate', 'hasPropertyPredicate' and 'hasObject' are deprecated.</rdfs:comment>
 		<rdfs:subClassOf rdf:resource="http://docs.oasis-open.org/legalruleml/ns/v1.0/Statement"/>
 		<rdfs:subClassOf rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"/>
@@ -106,7 +106,7 @@
 		</rdfs:subClassOf>		
 		<rdfs:label>Attestation</rdfs:label>
 		<skos:definition>An indefeasible statement, usually formal, made by an entity according to which they have witnessed or been presented with sufficient evidence to consider a specific claim made by another entity as truthful or accurate.</skos:definition>
-		<rdfs:comment>A verifier's statement is an example of an attestation.</rdfs:comment>
+		<rdfs:comment>A verifier's statement is an example of an attestation. An Attestation may comprise other Attestations (see 'comprises').</rdfs:comment>
 		<rdfs:comment xml:lang="en">The subject of an Attestation (rdf:subject) is the Claim being attested; its predicate (rdf:predicate) must be a property identified by an IRI. The former claimont properties 'hasSubject' and 'hasPredicate' are deprecated.</rdfs:comment>
 	</owl:Class>
 	
@@ -179,10 +179,45 @@
 		<dcterms:isReplacedBy rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#object"/>
 	</owl:ObjectProperty>
 	
+	<owl:ObjectProperty rdf:about="http://w3id.org/claimont#comprises">
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+		<rdfs:label xml:lang="en">comprises</rdfs:label>
+		<owl:inverseOf rdf:resource="#isPartOf"/>
+		<rdfs:domain>
+			<owl:Class>
+				<owl:unionOf rdf:parseType="Collection">
+					<rdf:Description rdf:about="http://w3id.org/claimont#Claim"/>
+					<rdf:Description rdf:about="http://w3id.org/claimont#Attestation"/>
+				</owl:unionOf>
+			</owl:Class>
+		</rdfs:domain>
+		<rdfs:range>
+			<owl:Class>
+				<owl:unionOf rdf:parseType="Collection">
+					<rdf:Description rdf:about="http://w3id.org/claimont#Claim"/>
+					<rdf:Description rdf:about="http://w3id.org/claimont#Attestation"/>
+				</owl:unionOf>
+			</owl:Class>
+		</rdfs:range>
+		<skos:definition>Relates a Claim or Attestation to the Claims or Attestations that it is composed of.</skos:definition>
+		<rdfs:comment xml:lang="en">A part-whole relation between statements: typically a Claim that comprises other Claims, or an Attestation that comprises other Attestations. The property is transitive. It supersedes the deprecated 'comprisesClaims', which is now a sub-property of 'comprises'.</rdfs:comment>
+	</owl:ObjectProperty>
+
+	<owl:ObjectProperty rdf:about="http://w3id.org/claimont#isPartOf">
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+		<rdfs:label xml:lang="en">isPartOf</rdfs:label>
+		<owl:inverseOf rdf:resource="#comprises"/>
+		<skos:definition>Relates a Claim or Attestation to the Claim or Attestation that comprises it. The inverse of 'comprises'.</skos:definition>
+	</owl:ObjectProperty>
+
 	<owl:ObjectProperty rdf:about="http://w3id.org/claimont#comprisesClaims">
 		<rdfs:label>comprisesClaims</rdfs:label>
+		<owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+		<rdfs:subPropertyOf rdf:resource="#comprises"/>
 		<rdfs:domain rdf:resource="#Claim"/>
 		<rdfs:range rdf:resource="#Claim"/>
+		<rdfs:comment xml:lang="en">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility.</rdfs:comment>
+		<dcterms:isReplacedBy rdf:resource="http://w3id.org/claimont#comprises"/>
 	</owl:ObjectProperty>	
 	
 	<owl:ObjectProperty rdf:about="http://w3id.org/claimont#isSupportedBy">
