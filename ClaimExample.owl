@@ -1,63 +1,80 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="https://w3id.org/claimont#"
-     xml:base="https://w3id.org/claimont"
+<rdf:RDF xmlns="http://w3id.org/claimont/example#"
+     xml:base="http://w3id.org/claimont/example"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:skos="http://www.w3.org/2004/02/skos/core#"
      xmlns:schema="http://schema.org/"
      xmlns:dcterms="http://purl.org/dc/terms/"
-     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:claimont="http://w3id.org/claimont#">
 
-<!-- Example 1: Alice's Identity Claim -->
+    <owl:Ontology rdf:about="http://w3id.org/claimont/example">
+        <owl:imports rdf:resource="http://w3id.org/claimont"/>
+    </owl:Ontology>
 
-    <owl:NamedIndividual rdf:ID="Alice">
-        <rdf:type rdf:resource="#Claimant"/>
-    </owl:NamedIndividual>	
+    <!-- A claim is a reified statement: its subject, predicate and object are
+         given with rdf:subject, rdf:predicate and rdf:object. The predicate
+         must be a property identified by an IRI. -->
 
-    <owl:NamedIndividual rdf:ID="Claim1">
-        <rdf:type rdf:resource="#IdentityClaim"/>
-        <claimedBy rdf:resource="#Alice"/>
-        <hasSubject rdf:resource="#Alice"/>
-        <hasPredicate rdf:resource="schema:email"/>
-        <hasObject rdf:datatype="xsd:string">alice@example.com</hasObject>
-        <isSupportedBy rdf:resource="#EmailVerificationReport1"/>
-    </owl:NamedIndividual>	
+    <!-- Example 1: Alice's identity claim -->
 
-    <owl:NamedIndividual rdf:ID="EmailVerificationReport1">
-        <rdf:type rdf:resource="#Report"/>
-    </owl:NamedIndividual>	  
-  
-    <!-- Example 2: Bob's Location Claim -->
+    <owl:NamedIndividual rdf:about="#Alice">
+        <rdf:type rdf:resource="http://w3id.org/claimont#Claimant"/>
+    </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:ID="Bob">
-        <rdf:type rdf:resource="#Claimant"/>
-    </owl:NamedIndividual>	
+    <owl:NamedIndividual rdf:about="#Claim1">
+        <rdf:type rdf:resource="http://w3id.org/claimont#IdentityClaim"/>
+        <claimont:isMadeBy rdf:resource="#Alice"/>
+        <rdf:subject rdf:resource="#Alice"/>
+        <rdf:predicate rdf:resource="http://schema.org/email"/>
+        <rdf:object rdf:datatype="http://www.w3.org/2001/XMLSchema#string">alice@example.com</rdf:object>
+        <claimont:isSupportedBy rdf:resource="#EmailVerificationReport1"/>
+    </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:ID="Claim2">
-        <rdf:type rdf:resource="#Claim"/>
-        <claimedBy rdf:resource="#Bob"/>
-        <hasSubject rdf:resource="#Bob"/>
-        <hasPredicate rdf:resource="schema:location"/>
-        <hasObject rdf:datatype="xsd:string">London on 20 March 2025</hasObject>
-    </owl:NamedIndividual>	
+    <owl:NamedIndividual rdf:about="#EmailVerificationReport1">
+        <rdf:type rdf:resource="http://w3id.org/claimont#Report"/>
+    </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:ID="AirLineTicket578456">
-        <rdf:type rdf:resource="#Substantiation"/>
-        <supports rdf:resource="#Claim2"/>
-    </owl:NamedIndividual>	
+    <!-- Example 2: Bob's location claim, supported by a ticket and attested by Jake -->
 
-    <owl:NamedIndividual rdf:ID="Jake">
-        <rdf:type rdf:resource="#Attester"/>
-    </owl:NamedIndividual>	
+    <owl:NamedIndividual rdf:about="#Bob">
+        <rdf:type rdf:resource="http://w3id.org/claimont#Claimant"/>
+    </owl:NamedIndividual>
 
-   <owl:NamedIndividual rdf:ID="JakesTestimony">
-    <rdf:type rdf:resource="#Attestation"/>
-    <attestedBy rdf:resource="#Jake"/>
-    <hasSubject rdf:resource="#Bob"/>
-    <hasPredicate rdf:resource="schema:location"/>
-    <hasObject rdf:datatype="xsd:string">London on 20 March 2025</hasObject>
-    <supports rdf:resource="#Claim2"/>
-</owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#London">
+        <rdf:type rdf:resource="http://schema.org/Place"/>
+        <schema:name rdf:datatype="http://www.w3.org/2001/XMLSchema#string">London</schema:name>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Claim2">
+        <rdf:type rdf:resource="http://w3id.org/claimont#Claim"/>
+        <claimont:isMadeBy rdf:resource="#Bob"/>
+        <rdf:subject rdf:resource="#Bob"/>
+        <rdf:predicate rdf:resource="http://schema.org/location"/>
+        <rdf:object rdf:resource="#London"/>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-03-20</dcterms:date>
+    </owl:NamedIndividual>
+
+    <!-- Any resource can support a claim (the Substantiation class is deprecated). -->
+    <owl:NamedIndividual rdf:about="#AirlineTicket578456">
+        <dcterms:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Airline ticket 578456, arriving London 20 March 2025</dcterms:title>
+        <claimont:supports rdf:resource="#Claim2"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Jake">
+        <rdf:type rdf:resource="http://w3id.org/claimont#Attester"/>
+    </owl:NamedIndividual>
+
+    <!-- The subject of an attestation is the claim it attests. -->
+    <owl:NamedIndividual rdf:about="#JakesTestimony">
+        <rdf:type rdf:resource="http://w3id.org/claimont#Attestation"/>
+        <claimont:isMadeBy rdf:resource="#Jake"/>
+        <rdf:subject rdf:resource="#Claim2"/>
+        <rdf:predicate rdf:resource="http://schema.org/location"/>
+        <rdf:object rdf:resource="#London"/>
+        <claimont:supports rdf:resource="#Claim2"/>
+    </owl:NamedIndividual>
 
 </rdf:RDF>

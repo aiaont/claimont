@@ -9,7 +9,8 @@
 
 <http://w3id.org/claimont> a owl:Ontology ;
     dcterms:description "An ontology for describing claims and their substantiation."@en ;
-    dcterms:title "Claim Ontology"@en .
+    dcterms:title "Claim Ontology"@en ;
+    owl:versionInfo "3.0.0"^^xsd:string .
 
 :IdentityClaim a owl:Class ;
     rdfs:label "Identity Claim" ;
@@ -48,41 +49,43 @@
 
 :comprisesClaims a owl:ObjectProperty ;
     rdfs:label "comprisesClaims" ;
+    dcterms:isReplacedBy :comprises ;
+    rdfs:comment "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."@en ;
     rdfs:domain :Claim ;
-    rdfs:range :Claim .
+    rdfs:range :Claim ;
+    rdfs:subPropertyOf :comprises ;
+    owl:deprecated true .
 
 :hasObject a owl:ObjectProperty ;
     rdfs:label "hasObject" ;
+    dcterms:isReplacedBy rdf:object ;
+    rdfs:comment "Deprecated: use rdf:object instead. Retained as a sub-property of rdf:object for backward compatibility."@en ;
     rdfs:domain :Claim ;
-    rdfs:range owl:Thing .
+    rdfs:range owl:Thing ;
+    rdfs:subPropertyOf rdf:object ;
+    owl:deprecated true .
 
 :hasPropertyPredicate a owl:ObjectProperty ;
     rdfs:label "hasPropertyPredicate"@en ;
-    rdfs:comment """
-			Relates a claim or attestation to the RDF, RDFS, OWL object property, or OWL data property that represents the predicate of the claim.
-		"""@en ;
+    dcterms:isReplacedBy rdf:predicate ;
+    rdfs:comment "Deprecated: use rdf:predicate instead. Retained as a sub-property of 'hasPredicate' (and hence of rdf:predicate) for backward compatibility."@en ;
     rdfs:range rdf:Property ;
-    rdfs:subPropertyOf :hasPredicate .
+    rdfs:subPropertyOf :hasPredicate ;
+    owl:deprecated true .
+
+:hasSubject a owl:ObjectProperty ;
+    rdfs:label "hasSubject" ;
+    dcterms:isReplacedBy rdf:subject ;
+    rdfs:comment "Deprecated: use rdf:subject instead. Retained as a sub-property of rdf:subject for backward compatibility. For a Claim the value must be an owl:Thing; for an Attestation the value must be a Claim (see the restrictions on the Claim and Attestation classes)."@en ;
+    rdfs:subPropertyOf rdf:subject ;
+    owl:deprecated true .
 
 :hasTextPredicate a owl:DatatypeProperty ;
     rdfs:label "hasTextPredicate"@en ;
-    rdfs:comment """
-			Relates a claim or attestation to its predicate through a simple text string.
-		"""@en ;
+    dcterms:isReplacedBy rdf:predicate ;
+    rdfs:comment "Deprecated, without a direct replacement: predicates expressed as text are no longer permitted. A predicate must be a property identified by an IRI, given with rdf:predicate. Existing text predicates must be migrated to a defined property. This property is deliberately not a sub-property of rdf:predicate, so that legacy text values are not entailed as predicates."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf :hasPredicate .
-
-:Attestation a owl:Class ;
-    rdfs:label "Attestation" ;
-    rdfs:comment "A verifier's statement is an example of an attestation." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Claim ;
-            owl:onProperty :hasSubject ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom :Attester ;
-            owl:onProperty :isMadeBy ],
-        lrml:Statement ;
-    skos:definition "An indefeasible statement, usually formal, made by an entity according to which they have witnessed or been presented with sufficient evidence to consider a specific claim made by another entity as truthful or accurate." .
+    owl:deprecated true .
 
 :Attester a owl:Class ;
     rdfs:label "Attester" ;
@@ -91,6 +94,21 @@
 :Claimant a owl:Class ;
     rdfs:label "Claimant" ;
     skos:definition "An entity (e.g., a person, an organisation or a system) that makes a claim." .
+
+:hasPredicate a rdf:Property ;
+    rdfs:label "hasPredicate"@en ;
+    dcterms:isReplacedBy rdf:predicate ;
+    rdfs:comment "Deprecated: use rdf:predicate instead. Retained as a sub-property of rdf:predicate for backward compatibility. The value must be a property identified by an IRI."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Claim :Attestation ) ] ;
+    rdfs:subPropertyOf rdf:predicate ;
+    owl:deprecated true .
+
+:isPartOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "isPartOf"@en ;
+    owl:inverseOf :comprises ;
+    skos:definition "Relates a Claim or Attestation to the Claim or Attestation that comprises it. The inverse of 'comprises'." .
 
 :isSupportedBy a owl:ObjectProperty ;
     rdfs:label "isSupportedBy" ;
@@ -106,30 +124,52 @@
     owl:inverseOf :isSupportedBy ;
     skos:definition "Indicates that the resource in question serves as evidence or backing for the claim in question." .
 
-:hasPredicate a rdf:Property ;
-    rdfs:label "hasPredicate"@en ;
-    rdfs:comment "Do not use this property directly - use its 'hasTextPredicate' or 'hasPropertyPredicate' subproperties instead."@en,
-        "Generic property that relates a claim or attestation to its predicate."@en ;
-    rdfs:domain [ a owl:Class ;
-            owl:unionOf ( :Claim :Attestation ) ] .
-
-:hasSubject a owl:ObjectProperty ;
-    rdfs:label "hasSubject" ;
-    rdfs:comment "This property is used on the Claim and Attestation classes. For a Claim the value assigned to this property must be a Subject; for an Attestation the value must be a Claim. This is enforced by owl:Restriction (see the definitions of the Claim and Attestation classes.)" .
-
 :isMadeBy a owl:ObjectProperty ;
     rdfs:label "isMadeBy" ;
     rdfs:comment "This property is used on the Claim and Attestation classes. For a Claim the value assigned to this property must be a Claimant; for an Attestation the value must be an Attester. This is enforced by owl:Restriction (see the definitions of the Claim and Attestation classes.)" .
 
-:Claim a owl:Class ;
-    rdfs:label "Claim" ;
-    rdfs:comment "A Claim may comprise other Claims." ;
+:Attestation a owl:Class ;
+    rdfs:label "Attestation" ;
+    rdfs:comment "A verifier's statement is an example of an attestation. An Attestation may comprise other Attestations (see 'comprises').",
+        "The subject of an Attestation (rdf:subject) is the Claim being attested; its predicate (rdf:predicate) must be a property identified by an IRI. The former claimont properties 'hasSubject' and 'hasPredicate' are deprecated."@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Claimant ;
+            owl:allValuesFrom :Attester ;
             owl:onProperty :isMadeBy ],
         [ a owl:Restriction ;
+            owl:allValuesFrom rdf:Property ;
+            owl:onProperty rdf:predicate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Claim ;
+            owl:onProperty rdf:subject ],
+        lrml:Statement,
+        rdf:Statement ;
+    skos:definition "An indefeasible statement, usually formal, made by an entity according to which they have witnessed or been presented with sufficient evidence to consider a specific claim made by another entity as truthful or accurate." .
+
+:comprises a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "comprises"@en ;
+    rdfs:comment "A part-whole relation between statements: typically a Claim that comprises other Claims, or an Attestation that comprises other Attestations. The property is transitive. It supersedes the deprecated 'comprisesClaims', which is now a sub-property of 'comprises'."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Claim :Attestation ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Claim :Attestation ) ] ;
+    owl:inverseOf :isPartOf ;
+    skos:definition "Relates a Claim or Attestation to the Claims or Attestations that it is composed of." .
+
+:Claim a owl:Class ;
+    rdfs:label "Claim" ;
+    rdfs:comment "A Claim may comprise other Claims (see 'comprises').",
+        "The subject, predicate and object of a Claim are given with rdf:subject, rdf:predicate and rdf:object (RDF reification vocabulary). The value of rdf:predicate must be a property identified by an IRI (an rdf:Property, or an OWL object, datatype or annotation property); predicates expressed as text are not permitted. The value of rdf:object may be a resource or a literal. The former claimont properties 'hasSubject', 'hasPredicate', 'hasTextPredicate', 'hasPropertyPredicate' and 'hasObject' are deprecated."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom rdf:Property ;
+            owl:onProperty rdf:predicate ],
+        [ a owl:Restriction ;
             owl:allValuesFrom owl:Thing ;
-            owl:onProperty :hasSubject ],
-        lrml:Statement ;
+            owl:onProperty rdf:subject ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Claimant ;
+            owl:onProperty :isMadeBy ],
+        lrml:Statement,
+        rdf:Statement ;
     skos:definition "A defeasible statement about a thing." .
 

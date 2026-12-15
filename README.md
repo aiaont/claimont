@@ -39,17 +39,19 @@ An entity (e.g., a natural or legal person) that makes an attestation. Attesters
 
 ### Supporting Classes
 
-#### Subject
+A claim or attestation is a reified statement, structured with the RDF reification vocabulary:
 
-The thing about which a claim is made. This can be any entity in the domain.
+#### Subject (`rdf:subject`)
 
-#### Predicate
+The thing about which a claim is made. This can be any entity in the domain. For an attestation, the subject is the claim being attested.
 
-The characteristic, attribute, or relationship asserted about the subject of a claim.
+#### Predicate (`rdf:predicate`)
 
-#### Object
+The characteristic, attribute, or relationship asserted about the subject of a claim. It must be a property identified by an IRI (an `rdf:Property`, or an OWL object, datatype or annotation property); predicates expressed as free text are not permitted.
 
-The target or value associated with the predicate in a claim.
+#### Object (`rdf:object`)
+
+The target or value associated with the predicate in a claim. It may be a resource or a literal.
 
 ## Key Relationships
 
@@ -62,15 +64,18 @@ The target or value associated with the predicate in a claim.
 
 #### Claim Structure Properties
 
-- `hasSubject`: Links a Claim or Attestation to what it is about
-- `hasPredicate`: Links a Claim to the characteristic, attribute or relationship being asserted
-- `hasObject`: Links a Claim to the value or target of the assertion
+- `rdf:subject`: Links a Claim or Attestation to what it is about
+- `rdf:predicate`: Links a Claim or Attestation to the property (identified by IRI) being asserted
+- `rdf:object`: Links a Claim or Attestation to the value or target of the assertion
+
+The former `hasSubject`, `hasPredicate`, `hasPropertyPredicate` and `hasObject` properties are deprecated and retained as sub-properties of their `rdf:` counterparts. `hasTextPredicate` is deprecated without a replacement: text predicates must be migrated to defined properties.
 
 #### Evidence and Support Properties
 
 - `isSupportedBy`: Links a Claim to the Substantiation that backs it
 - `supports`: Links a Substantiation to the Claim that it backs (inverse of `isSupportedBy`)
-- `comprisesClaims`: Allows Claims to be composed of other Claims
+- `comprises`: Allows Claims and Attestations to be composed of other Claims and Attestations (inverse: `isPartOf`)
+- `comprisesClaims` (deprecated): Use `comprises` instead; retained as a sub-property of it
 
 ## Logical Constraints
 
