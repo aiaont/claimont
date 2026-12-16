@@ -12,7 +12,7 @@
 	<owl:Ontology rdf:about="http://w3id.org/claimont">
 		<dcterms:title xml:lang="en">Claim Ontology</dcterms:title>
 		<dcterms:description xml:lang="en">An ontology for describing claims and their substantiation.</dcterms:description>
-		<owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.0.0</owl:versionInfo>
+		<owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4.0.0</owl:versionInfo>
 	</owl:Ontology>
 
 	<!-- Classes with Definitions -->
